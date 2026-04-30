@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Sophisticated Input - Dark Surface */
+  .input {
+    @apply w-full bg-[#111111] border border-white/10 px-6 py-3 rounded-2xl 
+           text-white transition-all focus:outline-none 
+           focus:border-[#7c3aed] focus:ring-4 focus:ring-purple-500/10 
+           placeholder:text-slate-600;
+  }
+
+  /* Pill-Shaped Action Button - Electric Purple */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-8 py-3 
+           bg-[#7c3aed] text-white font-bold tracking-tight transition-all 
+           duration-300 hover:bg-[#6d28d9] hover:scale-105 active:scale-95 
+           shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40;
+  }
+
+  /* Secondary Outline Button */
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full px-8 py-3 
+           border border-white/20 text-white bg-transparent transition-all 
+           hover:bg-white/5 hover:border-white/40;
+  }
+
+  /* Modern Glass Card */
+  .card {
+    @apply rounded-[2.5rem] border border-white/10 bg-[#111111] p-6 
+           transition-all duration-500 hover:border-purple-500/30 
+           hover:shadow-[0_20px_50px_rgba(124,58,237,0.05)];
+  }
+
+  /* Theme Header Font */
+  .font-funky {
+    @apply font-extrabold tracking-tighter;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Animated background adjusted for Dark Tech theme */
+  .animated-hero-bg {
+    background-image: linear-gradient(
+      90deg, 
+      rgba(124, 58, 237, 0.08), 
+      rgba(15, 23, 42, 0), 
+      rgba(124, 58, 237, 0.05)
+    );
+    background-size: 200% 200%;
+    animation: gradientMove 15s ease infinite;
+  }
+  
+  /* Subtle glow effect for headers or images */
+  .glow-mesh {
+    background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+  }
+}
+
+body {
+  @apply bg-[#0a0a0a] text-white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
